@@ -63,6 +63,12 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.9.2" date="2026-12-01">
+      <description><ul>
+        <li>Keep the Settings scroll position when changing a preference (#19).</li>
+        <li>Use the correct website icon host for Bitwarden Cloud accounts (#21).</li>
+      </ul></description>
+    </release>
     <release version="0.9.1" date="2026-12-01">
       <description><p>Fix desktop sign-in for Bitwarden Cloud Argon2id accounts by requesting the account’s KDF settings during prelogin.</p></description>
     </release>
