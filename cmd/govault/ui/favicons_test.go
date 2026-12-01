@@ -169,6 +169,7 @@ func TestShowFaviconsToggleGatesFetches(t *testing.T) {
 	app := nsgotest.Start(t, func(cx *core.Scope) core.Node {
 		model = NewAppModel(cx, svc, PlatformHooks{Favicons: favicons})
 		model.UpdatePrefs(func(p UserPrefs) UserPrefs {
+			p.AccountID = "acct-1"
 			p.ServerURL = srv.URL
 			return p
 		})
@@ -310,6 +311,34 @@ func TestFaviconStoreResolvesCloudAndSelfHostedIconURLs(t *testing.T) {
 		if gotURL != tc.want {
 			t.Errorf("server %q fetched %q, want %q", tc.server, gotURL, tc.want)
 		}
+	}
+}
+
+func TestSiteIconResolvesDefaultCloudOnlyWhenSignedIn(t *testing.T) {
+	requests := make(chan string, 2)
+	client := &http.Client{Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		requests <- r.URL.String()
+		return &http.Response{StatusCode: http.StatusNotFound, Body: http.NoBody}, nil
+	})}
+	store := NewFaviconStore(FaviconStoreConfig{HTTPClient: client})
+	var m *AppModel
+	app := nsgotest.Start(t, func(cx *core.Scope) core.Node {
+		m = NewAppModel(cx, newMockVaultService(state.StatusUnlocked), PlatformHooks{Favicons: store})
+		return core.View{}
+	})
+	app.Post(func() {
+		m.UpdatePrefs(func(p UserPrefs) UserPrefs { p.AccountID = ""; p.ServerURL = "https://old.example"; return p })
+		m.SiteIcon([]string{"https://logged-out.example"})
+		m.UpdatePrefs(func(p UserPrefs) UserPrefs { p.AccountID = "acct-1"; p.ServerURL = ""; return p })
+		m.SiteIcon([]string{"https://github.com"})
+	})
+	app.WaitUntil(2*time.Second, func() bool {
+		store.mu.Lock()
+		defer store.mu.Unlock()
+		return len(store.inflight) == 0 && len(requests) > 0
+	})
+	if got := <-requests; got != "https://icons.bitwarden.net/github.com/icon.png" || len(requests) != 0 {
+		t.Fatalf("unexpected requests: first %q, %d more", got, len(requests))
 	}
 }
 

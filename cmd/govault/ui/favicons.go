@@ -433,7 +433,13 @@ func (m *AppModel) setupFavicons() {
 	m.iconEpoch = core.NewSignal(m.Scope, 0)
 	m.iconSigs = map[string]*core.Signal[int]{}
 	m.faviconsOn = core.NewMemo(m.Scope, func() bool { return m.Prefs.Get().FaviconsEnabled() })
-	m.iconServer = core.NewMemo(m.Scope, func() string { return m.Prefs.Get().ServerURL })
+	m.iconServer = core.NewMemo(m.Scope, func() string {
+		p := m.Prefs.Get()
+		if p.AccountID == "" {
+			return ""
+		}
+		return api.WebVaultURL(p.ServerURL)
+	})
 	m.iconAccount = core.NewMemo(m.Scope, func() string { return m.Prefs.Get().AccountID })
 	f := m.Hooks.Favicons
 	if f == nil {
