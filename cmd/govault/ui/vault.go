@@ -74,7 +74,8 @@ func UnlockedShellView(cx *core.Scope, m *AppModel) core.Node {
 						case RouteGenerator:
 							return GeneratorView(cx, m)
 						case RouteSettings:
-							return SettingsView(cx, m)
+							// Keep mount-time preference reads out of the route selector.
+							return core.Func(func(cx *core.Scope) core.Node { return SettingsView(cx, m) })
 						case RouteHealth:
 							return HealthView(cx, m)
 						case RouteImport:
