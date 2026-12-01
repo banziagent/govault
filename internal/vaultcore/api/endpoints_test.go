@@ -30,6 +30,29 @@ func TestServerURLsResolveLikeBitwarden(t *testing.T) {
 	}
 }
 
+func TestIconsURL(t *testing.T) {
+	cases := []struct {
+		base string
+		want string
+	}{
+		{"", "https://icons.bitwarden.net"},
+		{"https://bitwarden.com", "https://icons.bitwarden.net"},
+		{"https://vault.bitwarden.com", "https://icons.bitwarden.net"},
+		{"https://vault.bitwarden.com/", "https://icons.bitwarden.net"},
+		{"https://bitwarden.eu", "https://icons.bitwarden.eu"},
+		{"https://vault.bitwarden.eu", "https://icons.bitwarden.eu"},
+		{"https://vault.bitwarden.eu/", "https://icons.bitwarden.eu"},
+		{"https://vault.example.com", "https://vault.example.com/icons"},
+		{"https://vault.example.com/subpath/", "https://vault.example.com/subpath/icons"},
+		{"http://127.0.0.1:8080/", "http://127.0.0.1:8080/icons"},
+	}
+	for _, tc := range cases {
+		if got := IconsURL(tc.base); got != tc.want {
+			t.Errorf("IconsURL(%q) = %q, want %q", tc.base, got, tc.want)
+		}
+	}
+}
+
 // Identity and API requests go to their own hosts, and neither follows a
 // redirect to another origin.
 func TestSplitServicesRouteAndRefuseCrossOriginRedirects(t *testing.T) {

@@ -2,6 +2,7 @@ package ui
 
 import (
 	"bytes"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -270,5 +271,67 @@ func TestOfflineIconsNeverFetch(t *testing.T) {
 	}
 	if srv.hits.Load() != 0 {
 		t.Fatalf("a local-only vault fetched %d icons", srv.hits.Load())
+	}
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func TestFaviconStoreResolvesCloudAndSelfHostedIconURLs(t *testing.T) {
+	cases := []struct {
+		server string
+		want   string
+	}{
+		{"https://vault.bitwarden.com", "https://icons.bitwarden.net/github.com/icon.png"},
+		{"https://bitwarden.com/", "https://icons.bitwarden.net/github.com/icon.png"},
+		{"https://vault.bitwarden.eu", "https://icons.bitwarden.eu/github.com/icon.png"},
+		{"https://bitwarden.eu/", "https://icons.bitwarden.eu/github.com/icon.png"},
+		{"https://vault.example.com", "https://vault.example.com/icons/github.com/icon.png"},
+		{"https://example.com/vaultwarden/", "https://example.com/vaultwarden/icons/github.com/icon.png"},
+	}
+	for _, tc := range cases {
+		var gotURL string
+		client := &http.Client{
+			Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+				gotURL = r.URL.String()
+				return &http.Response{
+					StatusCode: http.StatusOK,
+					Header:     http.Header{"Content-Type": {"image/png"}},
+					Body:       io.NopCloser(bytes.NewReader(testPNG)),
+				}, nil
+			}),
+		}
+		store := NewFaviconStore(FaviconStoreConfig{HTTPClient: client})
+		loaded := make(chan string, 1)
+		store.SetOnLoaded(func(d string) { loaded <- d })
+		store.Lookup(tc.server, "github.com")
+		waitLoaded(t, loaded, "github.com")
+		if gotURL != tc.want {
+			t.Errorf("server %q fetched %q, want %q", tc.server, gotURL, tc.want)
+		}
+	}
+}
+
+func TestFaviconStoreEmptyServerNeverFetches(t *testing.T) {
+	var hits atomic.Int32
+	client := &http.Client{
+		Transport: roundTripFunc(func(r *http.Request) (*http.Response, error) {
+			hits.Add(1)
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Body:       io.NopCloser(bytes.NewReader(testPNG)),
+			}, nil
+		}),
+	}
+	store := NewFaviconStore(FaviconStoreConfig{HTTPClient: client})
+	if got := store.Lookup("", "github.com"); got != nil {
+		t.Fatalf("Lookup with empty server = %q, want nil", got)
+	}
+	if _, err := store.fetch("   ", "github.com"); err == nil {
+		t.Fatal("fetch with blank server succeeded, want error")
+	}
+	if hits.Load() != 0 {
+		t.Fatalf("empty server made %d HTTP requests, want 0", hits.Load())
 	}
 }

@@ -100,8 +100,10 @@ type FaviconStoreConfig struct {
 	HTTPClient *http.Client
 }
 
-// FaviconStore fetches site icons from a Vaultwarden server's /icons
-// service, caching them in memory (LRU), on disk, and remembering misses.
+// FaviconStore fetches site icons from the server's icon service
+// (icons.bitwarden.net / icons.bitwarden.eu on Bitwarden cloud, or
+// base/icons on self-hosted servers), caching them in memory (LRU), on
+// disk, and remembering misses.
 type FaviconStore struct {
 	cfg     FaviconStoreConfig
 	client  *http.Client
@@ -375,10 +377,14 @@ func (s *FaviconStore) load(job faviconJob) ([]byte, error) {
 }
 
 func (s *FaviconStore) fetch(serverURL, domain string) ([]byte, error) {
+	raw := strings.TrimRight(strings.TrimSpace(serverURL), "/")
+	if raw == "" {
+		return nil, errors.New("favicon: server URL is required")
+	}
 	s.fetches.Add(1)
 	ctx, cancel := context.WithTimeout(context.Background(), faviconTimeout)
 	defer cancel()
-	endpoint := strings.TrimRight(strings.TrimSpace(serverURL), "/") + "/icons/" + domain + "/icon.png"
+	endpoint := api.IconsURL(raw) + "/" + domain + "/icon.png"
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
 	if err != nil {
 		return nil, err

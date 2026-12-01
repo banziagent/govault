@@ -75,6 +75,21 @@ func WebVaultURL(base string) string {
 	return strings.TrimRight(base, "/")
 }
 
+// IconsURL is where a server's website icon service lives: Bitwarden's US
+// and EU clouds have hosts of their own (icons.bitwarden.net and
+// icons.bitwarden.eu, matching bitwarden/clients DefaultEnvironmentService);
+// any other server serves icons under base/icons.
+func IconsURL(base string) string {
+	e, err := ResolveEndpoints(base)
+	switch {
+	case err == nil && e.Identity == usCloud.Identity:
+		return "https://icons.bitwarden.net"
+	case err == nil && e.Identity == euCloud.Identity:
+		return "https://icons.bitwarden.eu"
+	}
+	return strings.TrimRight(base, "/") + "/icons"
+}
+
 // ResolveEndpoints maps a base URL from FormatServerURL to its services.
 // Bitwarden's US and EU clouds have fixed API and identity hosts; any
 // other server serves them under its base path.
