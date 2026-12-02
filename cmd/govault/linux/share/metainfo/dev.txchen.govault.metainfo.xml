@@ -63,6 +63,9 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.9.3" date="2026-12-02">
+      <description><p>On macOS, the Dock icon stays hidden after reopening or closing the main window (#23).</p></description>
+    </release>
     <release version="0.9.2" date="2026-12-01">
       <description><ul>
         <li>Keep the Settings scroll position when changing a preference (#19).</li>
