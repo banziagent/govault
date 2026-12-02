@@ -12,6 +12,56 @@ import (
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
+func TestMainWindowRestoresHiddenDock(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		hide, tray bool
+	}{
+		{"hidden", true, true}, {"dock enabled", false, true}, {"no tray", true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var shell DesktopShell
+			var calls int
+			app := nsgotest.StartApp(t, func(cx *core.Scope) {
+				shell.scope = cx
+				shell.model = govaultui.NewAppModel(cx, demo.NewService(state.StatusUnlocked), govaultui.PlatformHooks{SetDockVisible: func(on bool) {
+					if on {
+						t.Error("unexpected Dock promotion")
+					}
+					calls++
+				}})
+				shell.model.UpdatePrefs(func(p govaultui.UserPrefs) govaultui.UserPrefs {
+					p.HideDockIcon, p.ShowTrayIcon = tc.hide, tc.tray
+					return p
+				})
+				desktop.SetShutdownMode(cx, desktop.ShutdownOnExplicit)
+				shell.OpenMainWindow()
+			}, nsgotest.Environment(core.Environment{OS: core.OSMacOS, Idiom: core.IdiomDesktop}))
+			for _, step := range []struct {
+				name string
+				run  func()
+			}{
+				{"hide", func() {
+					shell.toggleMainWindow()
+					if shell.mainWin.Visible() {
+						t.Error("shortcut did not hide the main window")
+					}
+				}},
+				{"focus", shell.OpenMainWindow},
+				{"close", func() { shell.mainWin.Close() }},
+				{"reopen", shell.OpenMainWindow},
+			} {
+				calls = 0
+				app.Post(step.run)
+				app.Settle()
+				if (calls > 0) != (tc.hide && tc.tray) {
+					t.Errorf("%s: %d hide requests", step.name, calls)
+				}
+			}
+		})
+	}
+}
+
 // recordedTray is a tray icon kept as NSGo keeps one: the owner running as
 // it is added removes it when disposed, and Remove takes it away at once.
 type recordedTray struct {

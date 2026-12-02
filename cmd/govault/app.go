@@ -220,9 +220,7 @@ func (s *DesktopShell) finishSetup() {
 	installApplicationMenu(app, runtime.GOOS, func() { updater.Check(app) }, shell.accountMenu)
 
 	p := shell.model.Prefs.Get()
-	if runtime.GOOS == "darwin" && p.HideDockIcon && p.ShowTrayIcon {
-		desktop.SetDockVisible(app, false)
-	}
+	shell.restoreHiddenDock()
 	shell.SetTrayVisible(p.ShowTrayIcon)
 	shell.model.BindGlobalShortcut(app, shell.toggleMainWindow)
 
@@ -310,6 +308,7 @@ func (s *DesktopShell) toggleMainWindow() {
 			desktop.MinimizeWindow(cx)
 		} else {
 			s.mainWin.Hide()
+			s.restoreHiddenDock()
 		}
 		return
 	}
@@ -317,7 +316,16 @@ func (s *DesktopShell) toggleMainWindow() {
 	s.scope.Post(s.model.FocusShortcutTarget)
 }
 
+// LaunchServices can promote a running accessory app when reopening its bundle.
+func (s *DesktopShell) restoreHiddenDock() {
+	p := s.model.Prefs.Get()
+	if p.HideDockIcon && p.ShowTrayIcon && s.model.Hooks.SetDockVisible != nil {
+		s.model.Hooks.SetDockVisible(false)
+	}
+}
+
 func (s *DesktopShell) OpenMainWindow() {
+	s.restoreHiddenDock()
 	if s.mainWin != nil && !s.mainWin.Closed() {
 		s.mainWin.Focus()
 		return
@@ -373,6 +381,7 @@ func (s *DesktopShell) OpenMainWindow() {
 		cx.Cleanup(func() {
 			track.Flush()
 			s.model.SetMainWindowVisible(false)
+			s.restoreHiddenDock()
 		})
 		return govaultui.MainWindowView(cx, s.model)
 	})
