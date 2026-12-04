@@ -63,6 +63,12 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.9.4" date="2026-12-04">
+      <description><ul>
+        <li>Add a username generator dialog to the login editor with random word, plus-addressed email, and catch-all email options (#24, #26).</li>
+        <li>Open a password generator dialog from the login editor so you can configure password or passphrase options before inserting (#25, #27).</li>
+      </ul></description>
+    </release>
     <release version="0.9.3" date="2026-12-02">
       <description><p>On macOS, the Dock icon stays hidden after reopening or closing the main window (#23).</p></description>
     </release>
