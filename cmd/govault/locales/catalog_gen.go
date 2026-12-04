@@ -2184,6 +2184,18 @@ const (
 	textCapitalizeWordsExample
 	textIncludeNumber
 	textIncludeNumberDetail
+	textGenerateUsername
+	textUsernameRandomWord
+	textUsernamePlusEmail
+	textUsernameCatchAll
+	textUsernameCapitalize
+	textUsernameIncludeNumberDetail
+	textPlusEmailDetail
+	textCatchAllDomain
+	textCatchAllDomainDetail
+	textUsernameNeedsEmail
+	textUsernameNeedsDomain
+	textUseUsername
 	textHealthReused
 	textHealthWeak
 	textHealthExpiringCards
@@ -2813,6 +2825,18 @@ var keyOfText = [numTexts]string{
 	"capitalizeWordsExample",
 	"includeNumber",
 	"includeNumberDetail",
+	"generateUsername",
+	"usernameRandomWord",
+	"usernamePlusEmail",
+	"usernameCatchAll",
+	"usernameCapitalize",
+	"usernameIncludeNumberDetail",
+	"plusEmailDetail",
+	"catchAllDomain",
+	"catchAllDomainDetail",
+	"usernameNeedsEmail",
+	"usernameNeedsDomain",
+	"useUsername",
 	"healthReused",
 	"healthWeak",
 	"healthExpiringCards",
@@ -3440,6 +3464,18 @@ var textsEn = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"Include a number"+
 	"Appends a digit to one word"+
+	"Generate username"+
+	"Random word"+
+	"Plus-addressed email"+
+	"Catch-all email"+
+	"Capitalize"+
+	"Appends four digits"+
+	"Mail to the generated address arrives here"+
+	"Domain"+
+	"Set up to accept mail for any address"+
+	"Enter an email address"+
+	"Enter your catch-all domain"+
+	"Use username"+
 	"Reused"+
 	"Weak"+
 	"Expiring Cards"+
@@ -4064,6 +4100,18 @@ var textsEn = i18n.NewTexts(""+
 		21,
 		16,
 		27,
+		17,
+		11,
+		20,
+		15,
+		10,
+		19,
+		42,
+		6,
+		37,
+		22,
+		27,
+		12,
 		6,
 		4,
 		14,
@@ -4691,6 +4739,18 @@ var textsDe = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"Zahl einschließen"+
 	"Hängt eine Ziffer an ein Wort an"+
+	"Benutzernamen generieren"+
+	"Zufälliges Wort"+
+	"Plus-adressierte E-Mail"+
+	"Catch-all-E-Mail"+
+	"Großschreibung"+
+	"Hängt vier Ziffern an"+
+	"Mails an die generierte Adresse kommen hier an"+
+	"Domain"+
+	"Nimmt Mails an jede Adresse an"+
+	"Gib eine E-Mail-Adresse ein"+
+	"Gib deine Catch-all-Domain ein"+
+	"Benutzernamen verwenden"+
 	"Wiederverwendet"+
 	"Schwach"+
 	"Ablaufende Karten"+
@@ -5315,6 +5375,18 @@ var textsDe = i18n.NewTexts(""+
 		21,
 		18,
 		33,
+		24,
+		16,
+		23,
+		16,
+		15,
+		22,
+		46,
+		6,
+		30,
+		27,
+		30,
+		23,
 		15,
 		7,
 		17,
@@ -5942,6 +6014,18 @@ var textsEs = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"Incluir un número"+
 	"Añade un dígito a una palabra"+
+	"Generar nombre de usuario"+
+	"Palabra aleatoria"+
+	"Correo con signo +"+
+	"Correo comodín"+
+	"Inicial en mayúscula"+
+	"Añade cuatro dígitos"+
+	"El correo enviado a la dirección generada llega aquí"+
+	"Dominio"+
+	"Configurado para aceptar correo de cualquier dirección"+
+	"Introduce una dirección de correo"+
+	"Introduce tu dominio comodín"+
+	"Usar nombre de usuario"+
 	"Reutilizadas"+
 	"Débiles"+
 	"Tarjetas por caducar"+
@@ -6566,6 +6650,18 @@ var textsEs = i18n.NewTexts(""+
 		21,
 		18,
 		31,
+		25,
+		17,
+		18,
+		15,
+		21,
+		22,
+		54,
+		7,
+		55,
+		34,
+		29,
+		22,
 		12,
 		8,
 		20,
@@ -7193,6 +7289,18 @@ var textsFr = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"Inclure un chiffre"+
 	"Ajoute un chiffre à un mot"+
+	"Générer un nom d’utilisateur"+
+	"Mot aléatoire"+
+	"Adresse e-mail avec « + »"+
+	"Adresse e-mail fourre-tout"+
+	"Majuscule initiale"+
+	"Ajoute quatre chiffres"+
+	"Les e-mails envoyés à l’adresse générée arrivent ici"+
+	"Domaine"+
+	"Configuré pour accepter les e-mails de toute adresse"+
+	"Saisissez une adresse e-mail"+
+	"Saisissez votre domaine fourre-tout"+
+	"Utiliser ce nom d’utilisateur"+
 	"Réutilisés"+
 	"Faibles"+
 	"Cartes expirant bientôt"+
@@ -7817,6 +7925,18 @@ var textsFr = i18n.NewTexts(""+
 		21,
 		18,
 		27,
+		32,
+		14,
+		27,
+		26,
+		18,
+		22,
+		59,
+		7,
+		53,
+		28,
+		35,
+		31,
 		12,
 		7,
 		24,
@@ -8444,6 +8564,18 @@ var textsJa = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"数字を含める"+
 	"いずれかの単語の末尾に数字を追加"+
+	"ユーザー名を生成"+
+	"ランダムな単語"+
+	"プラス付きメールアドレス"+
+	"キャッチオールメール"+
+	"先頭を大文字にする"+
+	"末尾に4桁の数字を追加"+
+	"生成したアドレス宛てのメールはここに届きます"+
+	"ドメイン"+
+	"すべてのアドレス宛てのメールを受信する設定のもの"+
+	"メールアドレスを入力してください"+
+	"キャッチオールのドメインを入力してください"+
+	"このユーザー名を使用"+
 	"使い回し"+
 	"弱いパスワード"+
 	"期限切れ間近のカード"+
@@ -9068,6 +9200,18 @@ var textsJa = i18n.NewTexts(""+
 		21,
 		18,
 		48,
+		24,
+		21,
+		36,
+		30,
+		27,
+		31,
+		66,
+		12,
+		72,
+		48,
+		63,
+		30,
 		12,
 		21,
 		30,
@@ -9695,6 +9839,18 @@ var textsKo = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"숫자 포함"+
 	"단어 하나에 숫자 추가"+
+	"사용자 이름 생성"+
+	"무작위 단어"+
+	"플러스 주소 이메일"+
+	"캐치올 이메일"+
+	"첫 글자 대문자"+
+	"끝에 숫자 네 자리 추가"+
+	"생성된 주소로 보낸 메일이 이 주소로 전달됩니다"+
+	"도메인"+
+	"모든 주소의 메일을 받도록 설정된 도메인"+
+	"이메일 주소를 입력하세요"+
+	"캐치올 도메인을 입력하세요"+
+	"이 사용자 이름 사용"+
 	"중복 사용"+
 	"취약한 비밀번호"+
 	"만료 예정 카드"+
@@ -10319,6 +10475,18 @@ var textsKo = i18n.NewTexts(""+
 		21,
 		13,
 		30,
+		23,
+		16,
+		26,
+		19,
+		20,
+		31,
+		66,
+		9,
+		56,
+		35,
+		38,
+		27,
 		13,
 		22,
 		20,
@@ -10946,6 +11114,18 @@ var textsPtBR = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"Incluir um número"+
 	"Adiciona um dígito a uma palavra"+
+	"Gerar nome de usuário"+
+	"Palavra aleatória"+
+	"E-mail com sinal de +"+
+	"E-mail pega-tudo"+
+	"Inicial maiúscula"+
+	"Adiciona quatro dígitos"+
+	"E-mails enviados ao endereço gerado chegam aqui"+
+	"Domínio"+
+	"Configurado para aceitar e-mails de qualquer endereço"+
+	"Digite um endereço de e-mail"+
+	"Digite seu domínio pega-tudo"+
+	"Usar nome de usuário"+
 	"Reutilizadas"+
 	"Fracas"+
 	"Cartões vencendo"+
@@ -11570,6 +11750,18 @@ var textsPtBR = i18n.NewTexts(""+
 		21,
 		18,
 		33,
+		22,
+		18,
+		21,
+		16,
+		18,
+		24,
+		48,
+		8,
+		54,
+		29,
+		29,
+		21,
 		12,
 		6,
 		17,
@@ -12197,6 +12389,18 @@ var textsRu = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"Добавить цифру"+
 	"Добавляет цифру к одному слову"+
+	"Сгенерировать имя пользователя"+
+	"Случайное слово"+
+	"Адрес с плюсом"+
+	"Адрес catch-all"+
+	"С заглавной буквы"+
+	"Добавляет четыре цифры"+
+	"Письма на созданный адрес придут сюда"+
+	"Домен"+
+	"Принимает почту на любой адрес"+
+	"Введите адрес эл. почты"+
+	"Введите домен catch-all"+
+	"Использовать имя"+
 	"Повторы"+
 	"Слабые"+
 	"Истекающие карты"+
@@ -12821,6 +13025,18 @@ var textsRu = i18n.NewTexts(""+
 		21,
 		27,
 		56,
+		58,
+		29,
+		26,
+		20,
+		32,
+		42,
+		69,
+		10,
+		56,
+		42,
+		35,
+		31,
 		14,
 		12,
 		31,
@@ -13448,6 +13664,18 @@ var textsZhHans = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"包含数字"+
 	"在其中一个单词后附加数字"+
+	"生成用户名"+
+	"随机单词"+
+	"加号别名邮箱"+
+	"全收邮箱"+
+	"首字母大写"+
+	"末尾附加四位数字"+
+	"发往生成地址的邮件会送达此邮箱"+
+	"域名"+
+	"已设置为接收任意地址的邮件"+
+	"请输入电子邮箱地址"+
+	"请输入全收邮箱的域名"+
+	"使用此用户名"+
 	"重复使用"+
 	"弱密码"+
 	"即将过期的支付卡"+
@@ -14072,6 +14300,18 @@ var textsZhHans = i18n.NewTexts(""+
 		21,
 		12,
 		36,
+		15,
+		12,
+		18,
+		12,
+		15,
+		24,
+		45,
+		6,
+		39,
+		27,
+		30,
+		18,
 		12,
 		9,
 		24,
@@ -14699,6 +14939,18 @@ var textsZhHant = i18n.NewTexts(""+
 	"Correct-Horse-Battery"+
 	"包含數字"+
 	"在其中一個單字後加上數字"+
+	"產生使用者名稱"+
+	"隨機單字"+
+	"加號別名電子郵件"+
+	"全收電子郵件"+
+	"首字母大寫"+
+	"在結尾加上四位數字"+
+	"寄到產生地址的郵件會送達此信箱"+
+	"網域"+
+	"已設定為接收任何地址的郵件"+
+	"請輸入電子郵件地址"+
+	"請輸入全收信箱的網域"+
+	"使用此使用者名稱"+
 	"重複使用"+
 	"弱密碼"+
 	"即將到期的付款卡"+
@@ -15323,6 +15575,18 @@ var textsZhHant = i18n.NewTexts(""+
 		21,
 		12,
 		36,
+		21,
+		12,
+		24,
+		18,
+		15,
+		27,
+		45,
+		6,
+		39,
+		27,
+		30,
+		24,
 		12,
 		9,
 		24,
@@ -23688,6 +23952,102 @@ func IncludeNumberDetail(cx *core.Scope) string { return For(cx).IncludeNumberDe
 
 // IncludeNumberDetail is the package's IncludeNumberDetail in the language of msgs.
 func (msgs Messages) IncludeNumberDetail() string { return msgs.text(textIncludeNumberDetail) }
+
+// GenerateUsername says "Generate username"
+// in the language the app shows under cx.
+func GenerateUsername(cx *core.Scope) string { return For(cx).GenerateUsername() }
+
+// GenerateUsername is the package's GenerateUsername in the language of msgs.
+func (msgs Messages) GenerateUsername() string { return msgs.text(textGenerateUsername) }
+
+// UsernameRandomWord says "Random word"
+// in the language the app shows under cx.
+//
+// The username generator's type that makes a username from a random word.
+func UsernameRandomWord(cx *core.Scope) string { return For(cx).UsernameRandomWord() }
+
+// UsernameRandomWord is the package's UsernameRandomWord in the language of msgs.
+func (msgs Messages) UsernameRandomWord() string { return msgs.text(textUsernameRandomWord) }
+
+// UsernamePlusEmail says "Plus-addressed email"
+// in the language the app shows under cx.
+//
+// The username generator's type that adds a random tag after a plus sign to an email address, as in name+tag@example.com.
+func UsernamePlusEmail(cx *core.Scope) string { return For(cx).UsernamePlusEmail() }
+
+// UsernamePlusEmail is the package's UsernamePlusEmail in the language of msgs.
+func (msgs Messages) UsernamePlusEmail() string { return msgs.text(textUsernamePlusEmail) }
+
+// UsernameCatchAll says "Catch-all email"
+// in the language the app shows under cx.
+//
+// The username generator's type that makes a random address at a domain that accepts mail for every address.
+func UsernameCatchAll(cx *core.Scope) string { return For(cx).UsernameCatchAll() }
+
+// UsernameCatchAll is the package's UsernameCatchAll in the language of msgs.
+func (msgs Messages) UsernameCatchAll() string { return msgs.text(textUsernameCatchAll) }
+
+// UsernameCapitalize says "Capitalize"
+// in the language the app shows under cx.
+//
+// The username generator's switch that starts the word with a capital letter.
+func UsernameCapitalize(cx *core.Scope) string { return For(cx).UsernameCapitalize() }
+
+// UsernameCapitalize is the package's UsernameCapitalize in the language of msgs.
+func (msgs Messages) UsernameCapitalize() string { return msgs.text(textUsernameCapitalize) }
+
+// UsernameIncludeNumberDetail says "Appends four digits"
+// in the language the app shows under cx.
+func UsernameIncludeNumberDetail(cx *core.Scope) string { return For(cx).UsernameIncludeNumberDetail() }
+
+// UsernameIncludeNumberDetail is the package's UsernameIncludeNumberDetail in the language of msgs.
+func (msgs Messages) UsernameIncludeNumberDetail() string {
+	return msgs.text(textUsernameIncludeNumberDetail)
+}
+
+// PlusEmailDetail says "Mail to the generated address arrives here"
+// in the language the app shows under cx.
+func PlusEmailDetail(cx *core.Scope) string { return For(cx).PlusEmailDetail() }
+
+// PlusEmailDetail is the package's PlusEmailDetail in the language of msgs.
+func (msgs Messages) PlusEmailDetail() string { return msgs.text(textPlusEmailDetail) }
+
+// CatchAllDomain says "Domain"
+// in the language the app shows under cx.
+//
+// The username generator's field for the user's own email domain.
+func CatchAllDomain(cx *core.Scope) string { return For(cx).CatchAllDomain() }
+
+// CatchAllDomain is the package's CatchAllDomain in the language of msgs.
+func (msgs Messages) CatchAllDomain() string { return msgs.text(textCatchAllDomain) }
+
+// CatchAllDomainDetail says "Set up to accept mail for any address"
+// in the language the app shows under cx.
+func CatchAllDomainDetail(cx *core.Scope) string { return For(cx).CatchAllDomainDetail() }
+
+// CatchAllDomainDetail is the package's CatchAllDomainDetail in the language of msgs.
+func (msgs Messages) CatchAllDomainDetail() string { return msgs.text(textCatchAllDomainDetail) }
+
+// UsernameNeedsEmail says "Enter an email address"
+// in the language the app shows under cx.
+func UsernameNeedsEmail(cx *core.Scope) string { return For(cx).UsernameNeedsEmail() }
+
+// UsernameNeedsEmail is the package's UsernameNeedsEmail in the language of msgs.
+func (msgs Messages) UsernameNeedsEmail() string { return msgs.text(textUsernameNeedsEmail) }
+
+// UsernameNeedsDomain says "Enter your catch-all domain"
+// in the language the app shows under cx.
+func UsernameNeedsDomain(cx *core.Scope) string { return For(cx).UsernameNeedsDomain() }
+
+// UsernameNeedsDomain is the package's UsernameNeedsDomain in the language of msgs.
+func (msgs Messages) UsernameNeedsDomain() string { return msgs.text(textUsernameNeedsDomain) }
+
+// UseUsername says "Use username"
+// in the language the app shows under cx.
+func UseUsername(cx *core.Scope) string { return For(cx).UseUsername() }
+
+// UseUsername is the package's UseUsername in the language of msgs.
+func (msgs Messages) UseUsername() string { return msgs.text(textUseUsername) }
 
 // HealthReused says "Reused"
 // in the language the app shows under cx.

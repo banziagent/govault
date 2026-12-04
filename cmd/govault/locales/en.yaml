@@ -792,6 +792,28 @@ capitalizeWordsExample:
   description: An example of a passphrase with capitalized words.
 includeNumber: Include a number
 includeNumberDetail: Appends a digit to one word
+generateUsername: Generate username
+usernameRandomWord:
+  message: Random word
+  description: The username generator's type that makes a username from a random word.
+usernamePlusEmail:
+  message: Plus-addressed email
+  description: The username generator's type that adds a random tag after a plus sign to an email address, as in name+tag@example.com.
+usernameCatchAll:
+  message: Catch-all email
+  description: The username generator's type that makes a random address at a domain that accepts mail for every address.
+usernameCapitalize:
+  message: Capitalize
+  description: The username generator's switch that starts the word with a capital letter.
+usernameIncludeNumberDetail: Appends four digits
+plusEmailDetail: Mail to the generated address arrives here
+catchAllDomain:
+  message: Domain
+  description: The username generator's field for the user's own email domain.
+catchAllDomainDetail: Set up to accept mail for any address
+usernameNeedsEmail: Enter an email address
+usernameNeedsDomain: Enter your catch-all domain
+useUsername: Use username
 
 # Vault Health
 

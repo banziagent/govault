@@ -501,6 +501,18 @@ capitalizeWords: Inicial en mayúscula
 capitalizeWordsExample: Correct-Horse-Battery
 includeNumber: Incluir un número
 includeNumberDetail: Añade un dígito a una palabra
+generateUsername: Generar nombre de usuario
+usernameRandomWord: Palabra aleatoria
+usernamePlusEmail: Correo con signo +
+usernameCatchAll: Correo comodín
+usernameCapitalize: Inicial en mayúscula
+usernameIncludeNumberDetail: Añade cuatro dígitos
+plusEmailDetail: El correo enviado a la dirección generada llega aquí
+catchAllDomain: Dominio
+catchAllDomainDetail: Configurado para aceptar correo de cualquier dirección
+usernameNeedsEmail: Introduce una dirección de correo
+usernameNeedsDomain: Introduce tu dominio comodín
+useUsername: Usar nombre de usuario
 
 # Vault Health
 

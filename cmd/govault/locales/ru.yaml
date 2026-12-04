@@ -501,6 +501,18 @@ capitalizeWords: С заглавной буквы
 capitalizeWordsExample: Correct-Horse-Battery
 includeNumber: Добавить цифру
 includeNumberDetail: Добавляет цифру к одному слову
+generateUsername: Сгенерировать имя пользователя
+usernameRandomWord: Случайное слово
+usernamePlusEmail: Адрес с плюсом
+usernameCatchAll: Адрес catch-all
+usernameCapitalize: С заглавной буквы
+usernameIncludeNumberDetail: Добавляет четыре цифры
+plusEmailDetail: Письма на созданный адрес придут сюда
+catchAllDomain: Домен
+catchAllDomainDetail: Принимает почту на любой адрес
+usernameNeedsEmail: Введите адрес эл. почты
+usernameNeedsDomain: Введите домен catch-all
+useUsername: Использовать имя
 
 # Vault Health
 

@@ -84,6 +84,7 @@ type UserPrefs struct {
 	GeneratorMode         string                `json:"generatorMode"`
 	PasswordOpts          gen.PasswordOptions   `json:"passwordOpts"`
 	PassphraseOpts        gen.PassphraseOptions `json:"passphraseOpts"`
+	UsernameGen           UsernameGenPrefs      `json:"usernameGen"`
 	MainWindow            *WindowState          `json:"mainWindow,omitempty"`
 	// ListSort orders the vault list; "" keeps the default order.
 	ListSort      ListSort                `json:"listSort,omitempty"`
@@ -124,6 +125,7 @@ func DefaultUserPrefs() UserPrefs {
 			Capitalize: true,
 			IncludeNum: true,
 		},
+		UsernameGen: UsernameGenPrefs{Type: gen.UsernameWord, IncludeNumber: true},
 	}
 }
 
@@ -509,6 +511,11 @@ type AppModel struct {
 	EditDirty *core.Signal[bool]
 	EditBusy  *core.Signal[bool]
 	EditError *core.Signal[string]
+	// UsernameGen is the editor's username generator dialog; its email is
+	// the address a plus-addressed username tags, the account's on open.
+	UsernameGenOpen   *core.Signal[bool]
+	UsernameGenResult *core.Signal[string]
+	UsernameGenEmail  *core.Signal[string]
 
 	TOTPCode      *core.Signal[string]
 	TOTPRemaining *core.Signal[int]
@@ -702,6 +709,9 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		EditDirty:           core.NewSignal(app, false),
 		EditBusy:            core.NewSignal(app, false),
 		EditError:           core.NewSignal(app, ""),
+		UsernameGenOpen:     core.NewSignal(app, false),
+		UsernameGenResult:   core.NewSignal(app, ""),
+		UsernameGenEmail:    core.NewSignal(app, ""),
 		TOTPCode:            core.NewSignal(app, ""),
 		TOTPRemaining:       core.NewSignal(app, 0),
 		TOTPPeriod:          core.NewSignal(app, 30),
@@ -2252,6 +2262,7 @@ func (m *AppModel) clearUnlockedUI() {
 	m.FolderDialog.Set(FolderModal{})
 	m.FolderError.Set("")
 	m.FolderBusy.Set(false)
+	m.CloseUsernameGenerator()
 	m.itemListOffset, m.preSearchOffset, m.pendingListOffset = core.Point{}, core.Point{}, core.Point{}
 	m.GenResult.Set("")
 	m.EditBusy.Set(false)

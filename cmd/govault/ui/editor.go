@@ -252,7 +252,7 @@ func editorLoginFields(cx *core.Scope, m *AppModel, showPW *core.Signal[bool]) c
 		Class: "gap-5",
 		Children: []core.Node{
 			section(locales.Credentials(cx), card(
-				formRow(locales.Username(cx), draftInput(m, "editor-username", locales.EmailPlaceholder(cx), func(d *EditDraft) string { return d.Username }, func(d *EditDraft, v string) { d.Username = v })),
+				formRow(locales.Username(cx), flexed(usernameField(cx, m))),
 				formRow(locales.Password(cx), flexed(passwordField(cx, base.Input{
 					Disabled:      m.EditBusy.Get,
 					TestID:        "editor-password",
@@ -566,6 +566,46 @@ func editorCustomFieldsSection(cx *core.Scope, m *AppModel) core.Node {
 		}))
 		return card(rows...)
 	}))
+}
+
+// usernameField is the login's username input with the button that opens
+// the username generator inside its rim.
+func usernameField(cx *core.Scope, m *AppModel) core.Node {
+	return core.View{
+		Class: "relative",
+		Children: []core.Node{
+			sizedInput(base.Input{
+				Disabled:      m.EditBusy.Get,
+				TestID:        "editor-username",
+				Placeholder:   locales.EmailPlaceholder(cx),
+				NoAutoCorrect: true,
+				Value: func() string {
+					if d := m.EditDraft.Get(); d != nil {
+						return d.Username
+					}
+					return ""
+				},
+				OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.Username = v }) },
+				Style:    core.Style{Padding: core.Edges{Left: 10, Right: 34}},
+			}, editorFieldHeight),
+			core.View{
+				Class: "absolute right-1 top-0 bottom-0 flex-row items-center",
+				Children: []core.Node{
+					ui.Button{
+						Disabled: m.EditBusy.Get,
+						TestID:   "editor-generate-username",
+						Icon:     lucide.WandSparkles,
+						Label:    locales.GenerateUsername(cx),
+						Variant:  ui.ButtonGhost,
+						Side:     editorFieldHeight - 8,
+						IconSize: 13,
+						Tint:     func() core.Color { return themeColor(cx, "gv-accent") },
+						OnPress:  m.OpenUsernameGenerator,
+					},
+				},
+			},
+		},
+	}
 }
 
 func draftInput(m *AppModel, testID, placeholder string, get func(*EditDraft) string, set func(*EditDraft, string)) core.Node {

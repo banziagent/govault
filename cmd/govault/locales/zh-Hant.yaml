@@ -501,6 +501,18 @@ capitalizeWords: 單字首字母大寫
 capitalizeWordsExample: Correct-Horse-Battery
 includeNumber: 包含數字
 includeNumberDetail: 在其中一個單字後加上數字
+generateUsername: 產生使用者名稱
+usernameRandomWord: 隨機單字
+usernamePlusEmail: 加號別名電子郵件
+usernameCatchAll: 全收電子郵件
+usernameCapitalize: 首字母大寫
+usernameIncludeNumberDetail: 在結尾加上四位數字
+plusEmailDetail: 寄到產生地址的郵件會送達此信箱
+catchAllDomain: 網域
+catchAllDomainDetail: 已設定為接收任何地址的郵件
+usernameNeedsEmail: 請輸入電子郵件地址
+usernameNeedsDomain: 請輸入全收信箱的網域
+useUsername: 使用此使用者名稱
 
 # Vault Health
 

@@ -501,6 +501,18 @@ capitalizeWords: 첫 글자 대문자
 capitalizeWordsExample: Correct-Horse-Battery
 includeNumber: 숫자 포함
 includeNumberDetail: 단어 하나에 숫자 추가
+generateUsername: 사용자 이름 생성
+usernameRandomWord: 무작위 단어
+usernamePlusEmail: 플러스 주소 이메일
+usernameCatchAll: 캐치올 이메일
+usernameCapitalize: 첫 글자 대문자
+usernameIncludeNumberDetail: 끝에 숫자 네 자리 추가
+plusEmailDetail: 생성된 주소로 보낸 메일이 이 주소로 전달됩니다
+catchAllDomain: 도메인
+catchAllDomainDetail: 모든 주소의 메일을 받도록 설정된 도메인
+usernameNeedsEmail: 이메일 주소를 입력하세요
+usernameNeedsDomain: 캐치올 도메인을 입력하세요
+useUsername: 이 사용자 이름 사용
 
 # Vault Health
 

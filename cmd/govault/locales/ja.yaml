@@ -501,6 +501,18 @@ capitalizeWords: 先頭を大文字にする
 capitalizeWordsExample: Correct-Horse-Battery
 includeNumber: 数字を含める
 includeNumberDetail: いずれかの単語の末尾に数字を追加
+generateUsername: ユーザー名を生成
+usernameRandomWord: ランダムな単語
+usernamePlusEmail: プラス付きメールアドレス
+usernameCatchAll: キャッチオールメール
+usernameCapitalize: 先頭を大文字にする
+usernameIncludeNumberDetail: 末尾に4桁の数字を追加
+plusEmailDetail: 生成したアドレス宛てのメールはここに届きます
+catchAllDomain: ドメイン
+catchAllDomainDetail: すべてのアドレス宛てのメールを受信する設定のもの
+usernameNeedsEmail: メールアドレスを入力してください
+usernameNeedsDomain: キャッチオールのドメインを入力してください
+useUsername: このユーザー名を使用
 
 # Vault Health
 
