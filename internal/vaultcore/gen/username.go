@@ -80,7 +80,7 @@ func KnownUsernameType(t UsernameType) bool {
 // validDomain accepts what can follow the @ of an address: no spaces or
 // control characters, no second @ and nothing a URL would add.
 func validDomain(d string) bool {
-	return d != "" && !hasSpace(d) && !strings.ContainsAny(d, "@/\\?#:") && !strings.HasPrefix(d, ".") && !strings.HasSuffix(d, ".")
+	return d != "" && !hasSpace(d) && !strings.ContainsAny(d, "@/\\?#:") && !strings.HasPrefix(d, ".") && !strings.HasSuffix(d, ".") && !strings.Contains(d, "..")
 }
 
 func hasSpace(s string) bool {

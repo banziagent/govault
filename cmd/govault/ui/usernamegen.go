@@ -25,6 +25,7 @@ func (m *AppModel) OpenUsernameGenerator() {
 	if m.EditDraft.Get() == nil || m.EditBusy.Get() {
 		return
 	}
+	m.PasswordGenOpen.Set(false)
 	m.UsernameGenEmail.Set(m.Prefs.Get().Email)
 	m.RegenerateUsername()
 	m.UsernameGenOpen.Set(true)
@@ -58,9 +59,11 @@ func (m *AppModel) RegenerateUsername() {
 
 // UseGeneratedUsername puts the generated username in the draft.
 func (m *AppModel) UseGeneratedUsername() {
-	if name := m.UsernameGenResult.Get(); name != "" {
-		m.MutateDraft(func(d *EditDraft) { d.Username = name })
+	name := m.UsernameGenResult.Get()
+	if name == "" {
+		return
 	}
+	m.MutateDraft(func(d *EditDraft) { d.Username = name })
 	m.CloseUsernameGenerator()
 }
 
@@ -154,6 +157,7 @@ func usernameGeneratorDialog(cx *core.Scope, m *AppModel) core.Node {
 						Label:    locales.Regenerate(cx),
 						Variant:  ui.ButtonGhost,
 						IconSize: 14,
+						Disabled: func() bool { return m.UsernameGenResult.Get() == "" },
 						OnPress:  m.RegenerateUsername,
 					},
 				},

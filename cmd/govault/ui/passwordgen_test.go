@@ -47,6 +47,15 @@ func TestPasswordGeneratorCancelKeepsTheDraft(t *testing.T) {
 		m.OpenPasswordGenerator()
 	})
 	app.WaitFor("id:password-generator-dialog", 2*time.Second)
+	// Confirming while no secret can be generated keeps the dialog open.
+	app.Post(func() {
+		m.GenResult.Set("")
+		m.UseGeneratedPassword()
+	})
+	app.Settle()
+	if !m.PasswordGenOpen.Get() || m.EditDraft.Get().Password != "typed" {
+		t.Fatal("confirming without a generated password closed the dialog or mutated the draft")
+	}
 	app.Post(func() { m.PasswordGenOpen.Set(false) })
 	app.WaitForGone("id:password-generator-dialog", 2*time.Second)
 	if m.EditDraft.Get().Password != "typed" {

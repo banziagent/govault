@@ -45,6 +45,7 @@ func TestGenerateUsernameRejectsMissingAddress(t *testing.T) {
 		{Type: UsernameCatchAll, Domain: "exa mple.com"},
 		{Type: UsernameCatchAll, Domain: "https://example.com"},
 		{Type: UsernameCatchAll, Domain: "example.com."},
+		{Type: UsernameCatchAll, Domain: "example..com"},
 		{Type: UsernamePlusEmail, Email: "ja ne@example.com"},
 		{Type: UsernamePlusEmail, Email: "jane@example.com\nBcc: x@y"},
 		{Type: "forwarded"},

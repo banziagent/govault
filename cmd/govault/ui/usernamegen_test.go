@@ -29,9 +29,14 @@ func TestUsernameGeneratorFillsTheDraft(t *testing.T) {
 		t.Fatalf("plus-addressed username = %q, want one for the account's email", got)
 	}
 
-	// Without an email there is nothing to use.
+	// Without an email there is nothing to use, and confirming keeps the dialog open.
 	app.Post(func() { m.UsernameGenEmail.Set(""); m.RegenerateUsername() })
 	app.WaitFor("id:username-generator-hint", 2*time.Second)
+	app.Post(m.UseGeneratedUsername)
+	app.Settle()
+	if !m.UsernameGenOpen.Get() {
+		t.Fatal("confirming without a generated username closed the dialog")
+	}
 
 	app.Post(func() {
 		m.updateUsernameGen(func(p *UsernameGenPrefs) { p.Type = gen.UsernameCatchAll; p.Domain = "mail.test" })

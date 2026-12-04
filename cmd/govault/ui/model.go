@@ -3411,15 +3411,18 @@ func (m *AppModel) OpenPasswordGenerator() {
 	if m.EditDraft.Get() == nil || m.EditBusy.Get() {
 		return
 	}
+	m.CloseUsernameGenerator()
 	m.RegenerateSecret()
 	m.PasswordGenOpen.Set(true)
 }
 
 // UseGeneratedPassword puts the generated secret in the draft.
 func (m *AppModel) UseGeneratedPassword() {
-	if pw := m.GenResult.Get(); pw != "" {
-		m.MutateDraft(func(d *EditDraft) { d.Password = pw })
+	pw := m.GenResult.Get()
+	if pw == "" {
+		return
 	}
+	m.MutateDraft(func(d *EditDraft) { d.Password = pw })
 	m.PasswordGenOpen.Set(false)
 }
 
