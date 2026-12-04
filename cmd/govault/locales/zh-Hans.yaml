@@ -485,6 +485,7 @@ strengthStrong: 强
 strengthVeryStrong: 极强
 entropyBits: "{bits, plural, other {≈ # 位熵}}"
 regenerate: 重新生成
+usePassword: 使用此密码
 length: 长度
 characters: 字符
 uppercase: 大写字母

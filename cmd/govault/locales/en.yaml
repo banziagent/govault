@@ -768,6 +768,7 @@ strengthVeryStrong:
   description: How strong a generated password is.
 entropyBits: "{bits, plural, one {≈ # bit of entropy} other {≈ # bits of entropy}}"
 regenerate: Regenerate
+usePassword: Use password
 length:
   message: Length
   description: How many characters a generated password has.

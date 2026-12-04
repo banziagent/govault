@@ -64,6 +64,7 @@ func mainWindowContent(m *AppModel) core.Node {
 			whenUnlocked(m, func(*core.Scope) core.Node { return folderDialog(m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return usernameGeneratorDialog(cx, m) }),
 			whenUnlocked(m, func(*core.Scope) core.Node { return localUnlockDialog(m) }),
+			whenUnlocked(m, func(cx *core.Scope) core.Node { return passwordGeneratorDialog(cx, m) }),
 			ui.Toasts{
 				Toaster:   m.Toaster,
 				Placement: ui.ToastBottomEnd,

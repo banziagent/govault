@@ -275,10 +275,7 @@ func editorLoginFields(cx *core.Scope, m *AppModel, showPW *core.Signal[bool]) c
 					Side:     editorFieldHeight - 8,
 					IconSize: 13,
 					Tint:     func() core.Color { return themeColor(cx, "gv-accent") },
-					OnPress: func() {
-						pw := m.GenerateInlinePassword()
-						m.MutateDraft(func(d *EditDraft) { d.Password = pw })
-					},
+					OnPress:  m.OpenPasswordGenerator,
 				}))),
 				formRow(locales.AuthenticatorKey(cx), flexed(sizedInput(base.Input{
 					Disabled:      m.EditBusy.Get,

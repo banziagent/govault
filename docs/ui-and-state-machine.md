@@ -225,7 +225,7 @@ Default window size `980 x 640`, minimum `780 x 500`.
 |  [ multiline textarea                ] |
 +----------------------------------------+
 ```
-- `[Gen ↻]` fills a newly generated password using persisted generator preferences.
+- `[Gen ↻]` opens a password generator dialog with the Generator's output, Password / Passphrase tabs and options (length, character classes, passphrase settings), which share the persisted generator preferences. `Use password` fills the field.
 - Saving encrypts fields in `vaultcore` (preserving `cipher.key` if present, sending `lastKnownRevisionDate`), calls `POST /api/ciphers` or `PUT /api/ciphers/{id}`, updates the encrypted snapshot, and refreshes the in-memory index.
 - The username field's wand opens a username generator: a random word, a plus-addressed email (`name+tag@domain`, from the account's email by default) or a catch-all address at the user's domain. `Use username` fills the field.
 

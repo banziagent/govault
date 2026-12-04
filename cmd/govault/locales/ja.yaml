@@ -485,6 +485,7 @@ strengthStrong: 強い
 strengthVeryStrong: 非常に強い
 entropyBits: "{bits, plural, other {≈ # ビットのエントロピー}}"
 regenerate: 再生成
+usePassword: このパスワードを使用
 length: 長さ
 characters: 文字種
 uppercase: 大文字

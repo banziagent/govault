@@ -2168,6 +2168,7 @@ const (
 	textStrengthStrong
 	textStrengthVeryStrong
 	textRegenerate
+	textUsePassword
 	textLength
 	textCharacters
 	textUppercase
@@ -2809,6 +2810,7 @@ var keyOfText = [numTexts]string{
 	"strengthStrong",
 	"strengthVeryStrong",
 	"regenerate",
+	"usePassword",
 	"length",
 	"characters",
 	"uppercase",
@@ -3448,6 +3450,7 @@ var textsEn = i18n.NewTexts(""+
 	"Strong"+
 	"Very Strong"+
 	"Regenerate"+
+	"Use password"+
 	"Length"+
 	"Characters"+
 	"Uppercase"+
@@ -4084,6 +4087,7 @@ var textsEn = i18n.NewTexts(""+
 		6,
 		11,
 		10,
+		12,
 		6,
 		10,
 		9,
@@ -4723,6 +4727,7 @@ var textsDe = i18n.NewTexts(""+
 	"Stark"+
 	"Sehr stark"+
 	"Neu generieren"+
+	"Passwort verwenden"+
 	"Länge"+
 	"Zeichen"+
 	"Großbuchstaben"+
@@ -5359,6 +5364,7 @@ var textsDe = i18n.NewTexts(""+
 		5,
 		10,
 		14,
+		18,
 		6,
 		7,
 		15,
@@ -5998,6 +6004,7 @@ var textsEs = i18n.NewTexts(""+
 	"Fuerte"+
 	"Muy fuerte"+
 	"Regenerar"+
+	"Usar contraseña"+
 	"Longitud"+
 	"Caracteres"+
 	"Mayúsculas"+
@@ -6634,6 +6641,7 @@ var textsEs = i18n.NewTexts(""+
 		6,
 		10,
 		9,
+		16,
 		8,
 		10,
 		11,
@@ -7273,6 +7281,7 @@ var textsFr = i18n.NewTexts(""+
 	"Fort"+
 	"Très fort"+
 	"Régénérer"+
+	"Utiliser ce mot de passe"+
 	"Longueur"+
 	"Caractères"+
 	"Majuscules"+
@@ -7909,6 +7918,7 @@ var textsFr = i18n.NewTexts(""+
 		4,
 		10,
 		12,
+		24,
 		8,
 		11,
 		10,
@@ -8548,6 +8558,7 @@ var textsJa = i18n.NewTexts(""+
 	"強い"+
 	"非常に強い"+
 	"再生成"+
+	"このパスワードを使用"+
 	"長さ"+
 	"文字種"+
 	"大文字"+
@@ -9184,6 +9195,7 @@ var textsJa = i18n.NewTexts(""+
 		6,
 		15,
 		9,
+		30,
 		6,
 		9,
 		9,
@@ -9823,6 +9835,7 @@ var textsKo = i18n.NewTexts(""+
 	"강함"+
 	"매우 강함"+
 	"다시 생성"+
+	"이 비밀번호 사용"+
 	"길이"+
 	"문자"+
 	"대문자"+
@@ -10459,6 +10472,7 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		13,
 		13,
+		23,
 		6,
 		6,
 		9,
@@ -11098,6 +11112,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Forte"+
 	"Muito forte"+
 	"Regerar"+
+	"Usar senha"+
 	"Comprimento"+
 	"Caracteres"+
 	"Maiúsculas"+
@@ -11734,6 +11749,7 @@ var textsPtBR = i18n.NewTexts(""+
 		5,
 		11,
 		7,
+		10,
 		11,
 		10,
 		11,
@@ -12373,6 +12389,7 @@ var textsRu = i18n.NewTexts(""+
 	"Надёжный"+
 	"Очень надёжный"+
 	"Обновить"+
+	"Использовать пароль"+
 	"Длина"+
 	"Символы"+
 	"Заглавные"+
@@ -13009,6 +13026,7 @@ var textsRu = i18n.NewTexts(""+
 		16,
 		27,
 		16,
+		37,
 		10,
 		14,
 		18,
@@ -13648,6 +13666,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"强"+
 	"极强"+
 	"重新生成"+
+	"使用此密码"+
 	"长度"+
 	"字符"+
 	"大写字母"+
@@ -14284,6 +14303,7 @@ var textsZhHans = i18n.NewTexts(""+
 		3,
 		6,
 		12,
+		15,
 		6,
 		6,
 		12,
@@ -14923,6 +14943,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"強"+
 	"極強"+
 	"重新產生"+
+	"使用此密碼"+
 	"長度"+
 	"字元"+
 	"大寫字母"+
@@ -15559,6 +15580,7 @@ var textsZhHant = i18n.NewTexts(""+
 		3,
 		6,
 		12,
+		15,
 		6,
 		6,
 		12,
@@ -23832,6 +23854,13 @@ func Regenerate(cx *core.Scope) string { return For(cx).Regenerate() }
 
 // Regenerate is the package's Regenerate in the language of msgs.
 func (msgs Messages) Regenerate() string { return msgs.text(textRegenerate) }
+
+// UsePassword says "Use password"
+// in the language the app shows under cx.
+func UsePassword(cx *core.Scope) string { return For(cx).UsePassword() }
+
+// UsePassword is the package's UsePassword in the language of msgs.
+func (msgs Messages) UsePassword() string { return msgs.text(textUsePassword) }
 
 // Length says "Length"
 // in the language the app shows under cx.

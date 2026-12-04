@@ -485,6 +485,7 @@ strengthStrong: Fort
 strengthVeryStrong: Très fort
 entropyBits: "{bits, plural, one {≈ # bit d’entropie} other {≈ # bits d’entropie}}"
 regenerate: Régénérer
+usePassword: Utiliser ce mot de passe
 length: Longueur
 characters: Caractères
 uppercase: Majuscules

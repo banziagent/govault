@@ -485,6 +485,7 @@ strengthStrong: 강함
 strengthVeryStrong: 매우 강함
 entropyBits: "{bits, plural, other {≈ #비트 엔트로피}}"
 regenerate: 다시 생성
+usePassword: 이 비밀번호 사용
 length: 길이
 characters: 문자
 uppercase: 대문자

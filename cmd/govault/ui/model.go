@@ -533,6 +533,9 @@ type AppModel struct {
 	ListW    *core.Signal[float32]
 
 	GenResult *core.Signal[string]
+	// PasswordGenOpen shows the editor's password generator, which shares
+	// the Generator's choices and GenResult.
+	PasswordGenOpen *core.Signal[bool]
 
 	Reprompt      *core.Signal[RepromptModal]
 	RepromptPW    *core.Signal[string]
@@ -723,6 +726,7 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		SidebarW:            core.NewSignal(app, clampWidth(p.SidebarWidth, MinSidebarWidth, MaxSidebarWidth, DefaultSidebarWidth)),
 		ListW:               core.NewSignal(app, clampWidth(p.ListWidth, MinListWidth, MaxListWidth, DefaultListWidth)),
 		GenResult:           core.NewSignal(app, ""),
+		PasswordGenOpen:     core.NewSignal(app, false),
 		Reprompt:            core.NewSignalFunc(app, RepromptModal{}, nil),
 		RepromptPW:          core.NewSignal(app, ""),
 		RepromptError:       core.NewSignal(app, ""),
@@ -2265,6 +2269,7 @@ func (m *AppModel) clearUnlockedUI() {
 	m.CloseUsernameGenerator()
 	m.itemListOffset, m.preSearchOffset, m.pendingListOffset = core.Point{}, core.Point{}, core.Point{}
 	m.GenResult.Set("")
+	m.PasswordGenOpen.Set(false)
 	m.EditBusy.Set(false)
 	m.RepromptBusy.Set(false)
 	m.finishSSHApproval(false)
@@ -3400,12 +3405,22 @@ func (m *AppModel) RegenerateSecret() {
 	m.GenResult.Set(out)
 }
 
-func (m *AppModel) GenerateInlinePassword() string {
-	pw, err := gen.GeneratePassword(m.Prefs.Get().PasswordOpts)
-	if err != nil {
-		pw, _ = gen.GeneratePassword(DefaultUserPrefs().PasswordOpts)
+// OpenPasswordGenerator opens the editor's password generator with a
+// secret already made from the Generator's choices.
+func (m *AppModel) OpenPasswordGenerator() {
+	if m.EditDraft.Get() == nil || m.EditBusy.Get() {
+		return
 	}
-	return pw
+	m.RegenerateSecret()
+	m.PasswordGenOpen.Set(true)
+}
+
+// UseGeneratedPassword puts the generated secret in the draft.
+func (m *AppModel) UseGeneratedPassword() {
+	if pw := m.GenResult.Get(); pw != "" {
+		m.MutateDraft(func(d *EditDraft) { d.Password = pw })
+	}
+	m.PasswordGenOpen.Set(false)
 }
 
 func draftFromCipher(c *state.Cipher) *EditDraft {

@@ -20,36 +20,64 @@ func GeneratorView(cx *core.Scope, m *AppModel) core.Node {
 			core.View{
 				Class: "w-full max-w-[600px] self-center px-7 pt-6 pb-10 gap-5",
 				Children: []core.Node{
-					generatorOutput(cx, m),
-					ui.Tabs[string]{
-						TestID: "generator-mode-tabs",
-						Equal:  true,
-						Options: []ui.Option[string]{
-							{Value: "password", Label: locales.PasswordMode(cx)},
-							{Value: "passphrase", Label: locales.PassphraseMode(cx)},
+					generatorOutput(cx, m, "px-6 pt-7 pb-5 gap-5",
+						ui.Button{
+							TestID:  "generator-regenerate",
+							Text:    locales.Regenerate(cx),
+							Icon:    lucide.RefreshCw,
+							Variant: ui.ButtonSecondary,
+							Flex:    1,
+							OnPress: m.RegenerateSecret,
 						},
-						Value: func() string {
-							if m.Prefs.Get().GeneratorMode == "passphrase" {
-								return "passphrase"
-							}
-							return "password"
+						ui.Button{
+							TestID:  "generator-copy",
+							Text:    locales.Copy(cx),
+							Icon:    lucide.Copy,
+							Variant: ui.ButtonPrimary,
+							Flex:    1,
+							OnPress: func() { m.CopySecretValue(locales.GeneratedCopied(cx), m.GenResult.Get()) },
 						},
-						OnChange: func(mode string) {
-							m.UpdatePrefs(func(p UserPrefs) UserPrefs {
-								p.GeneratorMode = mode
-								return p
-							})
-							m.RegenerateSecret()
-						},
-					},
-					core.Show{
-						When: func() bool { return m.Prefs.Get().GeneratorMode == "passphrase" },
-						Then: func(cx *core.Scope) core.Node { return passphraseOptionsView(m) },
-						Else: func(cx *core.Scope) core.Node { return passwordOptionsView(m) },
-					},
+					),
+					generatorModeTabs(cx, m),
+					generatorOptions(m),
 				},
 			},
 		},
+	}
+}
+
+// generatorModeTabs switch the generator between passwords and
+// passphrases.
+func generatorModeTabs(cx *core.Scope, m *AppModel) core.Node {
+	return ui.Tabs[string]{
+		TestID: "generator-mode-tabs",
+		Equal:  true,
+		Options: []ui.Option[string]{
+			{Value: "password", Label: locales.PasswordMode(cx)},
+			{Value: "passphrase", Label: locales.PassphraseMode(cx)},
+		},
+		Value: func() string {
+			if m.Prefs.Get().GeneratorMode == "passphrase" {
+				return "passphrase"
+			}
+			return "password"
+		},
+		OnChange: func(mode string) {
+			m.UpdatePrefs(func(p UserPrefs) UserPrefs {
+				p.GeneratorMode = mode
+				return p
+			})
+			m.RegenerateSecret()
+		},
+	}
+}
+
+// generatorOptions are the choices of the generator's mode.
+func generatorOptions(m *AppModel) core.Node {
+	return core.Show{
+		When: func() bool { return m.Prefs.Get().GeneratorMode == "passphrase" },
+		Then: func(cx *core.Scope) core.Node { return passphraseOptionsView(m) },
+		Else: func(cx *core.Scope) core.Node { return passwordOptionsView(m) },
 	}
 }
 
@@ -109,7 +137,9 @@ func (m *AppModel) generatorStrength() strength {
 	}
 }
 
-func generatorOutput(cx *core.Scope, m *AppModel) core.Node {
+// generatorOutput shows the generated secret and its strength over the
+// actions given, in a card padded by class.
+func generatorOutput(cx *core.Scope, m *AppModel, class string, actions ...core.Node) core.Node {
 	levelColor := func(level int) string {
 		switch level {
 		case 1:
@@ -134,7 +164,7 @@ func generatorOutput(cx *core.Scope, m *AppModel) core.Node {
 		}
 	}
 	return card(core.View{
-		Class: "px-6 pt-7 pb-5 gap-5",
+		Class: class,
 		Children: []core.Node{
 			core.View{
 				Class: "min-h-[56px] items-center justify-center",
@@ -168,27 +198,7 @@ func generatorOutput(cx *core.Scope, m *AppModel) core.Node {
 					},
 				},
 			},
-			core.View{
-				Class: "flex-row gap-2",
-				Children: []core.Node{
-					ui.Button{
-						TestID:  "generator-regenerate",
-						Text:    locales.Regenerate(cx),
-						Icon:    lucide.RefreshCw,
-						Variant: ui.ButtonSecondary,
-						Flex:    1,
-						OnPress: m.RegenerateSecret,
-					},
-					ui.Button{
-						TestID:  "generator-copy",
-						Text:    locales.Copy(cx),
-						Icon:    lucide.Copy,
-						Variant: ui.ButtonPrimary,
-						Flex:    1,
-						OnPress: func() { m.CopySecretValue(locales.GeneratedCopied(cx), m.GenResult.Get()) },
-					},
-				},
-			},
+			core.View{Class: "flex-row gap-2", Children: actions},
 		},
 	})
 }
@@ -316,6 +326,70 @@ func passphraseOptionsView(m *AppModel) core.Node {
 				toggle(locales.CapitalizeWords(cx), locales.CapitalizeWordsExample(cx), func(p UserPrefs) bool { return p.PassphraseOpts.Capitalize }, func(p *UserPrefs, v bool) { p.PassphraseOpts.Capitalize = v }),
 				toggle(locales.IncludeNumber(cx), locales.IncludeNumberDetail(cx), func(p UserPrefs) bool { return p.PassphraseOpts.IncludeNum }, func(p *UserPrefs, v bool) { p.PassphraseOpts.IncludeNum = v }),
 			)),
+		},
+	}
+}
+
+// passwordGeneratorDialog is the editor's password generator: the
+// Generator's output and choices, with a button that puts the secret in
+// the draft.
+func passwordGeneratorDialog(cx *core.Scope, m *AppModel) core.Node {
+	// The dialog belongs to the draft it was opened for: a save with
+	// Command-S or anything else that ends the editing closes it, so it
+	// cannot open again over the next draft.
+	cx.Effect(func() {
+		if m.EditDraft.Get() == nil {
+			cx.Untrack(func() {
+				if m.PasswordGenOpen.Get() {
+					m.PasswordGenOpen.Set(false)
+				}
+			})
+		}
+	})
+	return ui.Dialog{
+		TestID: "password-generator-dialog",
+		Open:   func() bool { return m.PasswordGenOpen.Get() && m.EditDraft.Get() != nil },
+		OnOpenChange: func(open bool, _ base.Reason) {
+			if !open {
+				m.PasswordGenOpen.Set(false)
+			}
+		},
+		OnConfirm: m.UseGeneratedPassword,
+		Title:     locales.GeneratePassword(cx),
+		Children: []core.Node{
+			core.Scroll{
+				TestID: "password-generator-options",
+				Style:  core.Style{FlexShrink: 1},
+				Children: []core.Node{
+					core.View{
+						Class: "gap-4 pb-1",
+						Children: []core.Node{
+							generatorOutput(cx, m, "px-4 pt-4 pb-3 gap-3",
+								ui.Button{
+									TestID:  "password-generator-regenerate",
+									Text:    locales.Regenerate(cx),
+									Icon:    lucide.RefreshCw,
+									Variant: ui.ButtonSecondary,
+									Flex:    1,
+									OnPress: m.RegenerateSecret,
+								},
+							),
+							generatorModeTabs(cx, m),
+							generatorOptions(m),
+						},
+					},
+				},
+			},
+		},
+		Footer: []core.Node{
+			ui.Button{Text: locales.Cancel(cx), Variant: ui.ButtonSecondary, OnPress: func() { m.PasswordGenOpen.Set(false) }},
+			ui.Button{
+				TestID:   "password-generator-use",
+				Text:     locales.UsePassword(cx),
+				Variant:  ui.ButtonPrimary,
+				Disabled: func() bool { return m.GenResult.Get() == "" },
+				OnPress:  m.UseGeneratedPassword,
+			},
 		},
 	}
 }

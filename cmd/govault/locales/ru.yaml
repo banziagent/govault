@@ -485,6 +485,7 @@ strengthStrong: Надёжный
 strengthVeryStrong: Очень надёжный
 entropyBits: "{bits, plural, one {≈ # бит энтропии} few {≈ # бита энтропии} many {≈ # бит энтропии} other {≈ # бита энтропии}}"
 regenerate: Обновить
+usePassword: Использовать пароль
 length: Длина
 characters: Символы
 uppercase: Заглавные
