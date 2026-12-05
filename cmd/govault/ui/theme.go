@@ -240,7 +240,7 @@ func itemEmblem(name string, t api.CipherType, brand string, size core.Points) c
 	}
 	return core.View{
 		Style: core.Style{
-			Width: core.Pt(size), Height: core.Pt(size), FlexShrink: 0,
+			Width: core.Pt(size), Height: core.Pt(size), FlexShrink: core.NoShrink,
 			CornerRadius: size * 0.26, BorderCurve: core.BorderCurveContinuous,
 			AlignItems: core.AlignCenter, JustifyContent: core.JustifyCenter,
 			Gradients: []core.Gradient{core.LinearGradient(180, core.RGB(p.top), core.RGB(p.bottom))},
@@ -254,7 +254,7 @@ func itemEmblem(name string, t api.CipherType, brand string, size core.Points) c
 func iconTile(glyph func() *core.SVG, color uint32) core.Node {
 	return core.View{
 		Style: core.Style{
-			Width: core.Pt(20), Height: core.Pt(20), FlexShrink: 0,
+			Width: core.Pt(20), Height: core.Pt(20), FlexShrink: core.NoShrink,
 			CornerRadius: 5.5, BorderCurve: core.BorderCurveContinuous,
 			AlignItems: core.AlignCenter, JustifyContent: core.JustifyCenter,
 			Background: core.RGB(color),
@@ -379,7 +379,7 @@ func initials(email string) string {
 func avatar(email func() string, size core.Points) core.Node {
 	return core.View{
 		Style: core.Style{
-			Width: core.Pt(size), Height: core.Pt(size), FlexShrink: 0, CornerRadius: size / 2,
+			Width: core.Pt(size), Height: core.Pt(size), FlexShrink: core.NoShrink, CornerRadius: size / 2,
 			AlignItems: core.AlignCenter, JustifyContent: core.JustifyCenter,
 			Gradients: []core.Gradient{core.LinearGradient(160, core.RGB(0x8e9bb0), core.RGB(0x5b6678))},
 		},

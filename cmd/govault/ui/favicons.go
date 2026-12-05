@@ -516,7 +516,7 @@ func faviconTile(data []byte, size core.Points) core.Node {
 	inner := size * 0.68
 	return core.View{
 		Style: core.Style{
-			Width: core.Pt(size), Height: core.Pt(size), FlexShrink: 0,
+			Width: core.Pt(size), Height: core.Pt(size), FlexShrink: core.NoShrink,
 			CornerRadius: size * 0.26, BorderCurve: core.BorderCurveContinuous,
 			AlignItems: core.AlignCenter, JustifyContent: core.JustifyCenter,
 			Background: core.RGB(0xffffff),

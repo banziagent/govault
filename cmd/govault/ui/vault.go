@@ -221,7 +221,7 @@ func topToolbar(cx *core.Scope, m *AppModel) core.Node {
 			},
 			core.View{Class: "flex-1"},
 			core.View{
-				Style: core.Style{FlexGrow: 1, FlexShrink: 1, MinWidth: core.Pt(260), MaxWidth: core.Pt(400)},
+				Style: core.Style{FlexGrow: 1, MinWidth: core.Pt(260), MaxWidth: core.Pt(400)},
 				Children: []core.Node{
 					searchField(cx, base.Input{
 						TestID:        "vault-search",
@@ -305,7 +305,7 @@ func sidebarView(cx *core.Scope, m *AppModel) core.Node {
 		TestID: "vault-sidebar",
 		Class:  "bg-gv-sidebar",
 		StyleFunc: func() core.Style {
-			return core.Style{Width: core.Pt(core.Points(m.SidebarW.Get())), FlexShrink: 0}
+			return core.Style{Width: core.Pt(core.Points(m.SidebarW.Get())), FlexShrink: core.NoShrink}
 		},
 		Children: []core.Node{
 			core.View{Style: core.Style{Height: core.Pt(titleBarHeight)}, Desktop: dragRegion()},
@@ -939,7 +939,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 		TestID: "vault-list-pane",
 		Class:  "bg-gv-list",
 		StyleFunc: func() core.Style {
-			return core.Style{Width: core.Pt(core.Points(m.ListW.Get())), FlexShrink: 0}
+			return core.Style{Width: core.Pt(core.Points(m.ListW.Get())), FlexShrink: core.NoShrink}
 		},
 		Children: []core.Node{
 			listSortBar(cx, m),

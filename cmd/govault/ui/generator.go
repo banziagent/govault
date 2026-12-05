@@ -233,7 +233,7 @@ func sliderRow(title string, value func() int, lo, hi int, onChange func(int)) c
 						onChange(n)
 					}
 				},
-				Style: core.Style{FlexGrow: 1, FlexShrink: 1},
+				Style: core.Style{FlexGrow: 1},
 			},
 			core.View{
 				Class: "w-[40px] h-[24px] rounded-[6px] items-center justify-center bg-gv-fill",
@@ -359,7 +359,7 @@ func passwordGeneratorDialog(cx *core.Scope, m *AppModel) core.Node {
 		Children: []core.Node{
 			core.Scroll{
 				TestID: "password-generator-options",
-				Style:  core.Style{FlexShrink: 1},
+				Style:  core.Style{FlexShrink: core.Shrink(1)},
 				Children: []core.Node{
 					core.View{
 						Class: "gap-4 pb-1",
