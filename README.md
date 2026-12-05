@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/txchen/govault" alt="MIT License"></a>
 </p>
 
-<p align="center">Built with <a href="https://nsgo.dev">NSGo v0.4.0</a>.</p>
+<p align="center">Built with <a href="https://nsgo.dev">NSGo v0.5.0</a>.</p>
 
 <p align="center">
   <picture>
@@ -84,7 +84,7 @@ You need Go (see [`go.mod`](go.mod) for the version).
 git clone https://github.com/txchen/govault && cd govault
 go run ./cmd/govault --demo        # built-in sample vault, separate settings, no server needed
 CGO_ENABLED=0 go build ./cmd/govault
-go tool nsgo build -target macos_arm64 ./cmd/govault   # app bundle and installers
+go tool nsgo build -target macos_arm64 ./cmd/govault   # macOS app bundle
 ```
 
 ## Command line: `gv`
