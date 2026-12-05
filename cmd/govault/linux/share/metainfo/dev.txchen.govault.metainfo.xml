@@ -63,6 +63,11 @@
     <display_length compare="ge">768</display_length>
   </requires>
   <releases>
+    <release version="0.9.5" date="2026-12-05">
+      <description>
+        <p>Upgrade to NSGo v0.5.0 and preserve desktop layout when resizing the vault and password generator.</p>
+      </description>
+    </release>
     <release version="0.9.4" date="2026-12-04">
       <description><ul>
         <li>Add a username generator dialog to the login editor with random word, plus-addressed email, and catch-all email options (#24, #26).</li>
