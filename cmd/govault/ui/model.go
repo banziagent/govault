@@ -1911,9 +1911,6 @@ func (m *AppModel) unlockFailed(msg string) {
 	}
 	m.LockError.Set(msg)
 	m.LockPasswordRef.Focus()
-	if prompt := m.sshApproval.Get(); prompt != nil && prompt.request.Locked {
-		m.finishSSHApproval(false)
-	}
 }
 
 func (m *AppModel) biometricUnlockReady() bool {
