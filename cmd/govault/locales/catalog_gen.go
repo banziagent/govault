@@ -2025,7 +2025,6 @@ const (
 	textInTrash
 	textArchived
 	textDeletePermanently
-	textToggleFavorite
 	textCloneItem
 	textTimeRemaining
 	textRevealVerificationCode
@@ -2667,7 +2666,6 @@ var keyOfText = [numTexts]string{
 	"inTrash",
 	"archived",
 	"deletePermanently",
-	"toggleFavorite",
 	"cloneItem",
 	"timeRemaining",
 	"revealVerificationCode",
@@ -3307,7 +3305,6 @@ var textsEn = i18n.NewTexts(""+
 	"In Trash"+
 	"Archived"+
 	"Delete Permanently"+
-	"Toggle favorite"+
 	"Clone item"+
 	"Time remaining"+
 	"Reveal verification code"+
@@ -3944,7 +3941,6 @@ var textsEn = i18n.NewTexts(""+
 		8,
 		8,
 		18,
-		15,
 		10,
 		14,
 		24,
@@ -4584,7 +4580,6 @@ var textsDe = i18n.NewTexts(""+
 	"Im Papierkorb"+
 	"Archiviert"+
 	"Dauerhaft löschen"+
-	"Favorit umschalten"+
 	"Eintrag duplizieren"+
 	"Verbleibende Zeit"+
 	"Verifizierungscode anzeigen"+
@@ -5220,7 +5215,6 @@ var textsDe = i18n.NewTexts(""+
 		16,
 		13,
 		10,
-		18,
 		18,
 		19,
 		17,
@@ -5861,7 +5855,6 @@ var textsEs = i18n.NewTexts(""+
 	"En la papelera"+
 	"Archivado"+
 	"Eliminar permanentemente"+
-	"Alternar favorito"+
 	"Clonar elemento"+
 	"Tiempo restante"+
 	"Mostrar código de verificación"+
@@ -6498,7 +6491,6 @@ var textsEs = i18n.NewTexts(""+
 		14,
 		9,
 		24,
-		17,
 		15,
 		15,
 		32,
@@ -7138,7 +7130,6 @@ var textsFr = i18n.NewTexts(""+
 	"Dans la corbeille"+
 	"Archivé"+
 	"Supprimer définitivement"+
-	"Basculer en favori"+
 	"Cloner l’élément"+
 	"Temps restant"+
 	"Afficher le code de vérification"+
@@ -7775,7 +7766,6 @@ var textsFr = i18n.NewTexts(""+
 		17,
 		8,
 		25,
-		18,
 		20,
 		13,
 		33,
@@ -8415,7 +8405,6 @@ var textsJa = i18n.NewTexts(""+
 	"ごみ箱内"+
 	"アーカイブ済み"+
 	"完全に削除"+
-	"お気に入りを切り替え"+
 	"アイテムを複製"+
 	"残り時間"+
 	"認証コードを表示"+
@@ -9052,7 +9041,6 @@ var textsJa = i18n.NewTexts(""+
 		12,
 		21,
 		15,
-		30,
 		21,
 		12,
 		24,
@@ -9692,7 +9680,6 @@ var textsKo = i18n.NewTexts(""+
 	"휴지통에 있음"+
 	"보관됨"+
 	"영구 삭제"+
-	"즐겨찾기 전환"+
 	"항목 복제"+
 	"남은 시간"+
 	"인증 코드 표시"+
@@ -10329,7 +10316,6 @@ var textsKo = i18n.NewTexts(""+
 		19,
 		9,
 		13,
-		19,
 		13,
 		13,
 		20,
@@ -10969,7 +10955,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Na lixeira"+
 	"Arquivado"+
 	"Excluir permanentemente"+
-	"Alternar favorito"+
 	"Clonar item"+
 	"Tempo restante"+
 	"Mostrar código de verificação"+
@@ -11606,7 +11591,6 @@ var textsPtBR = i18n.NewTexts(""+
 		10,
 		9,
 		23,
-		17,
 		11,
 		14,
 		32,
@@ -12246,7 +12230,6 @@ var textsRu = i18n.NewTexts(""+
 	"В корзине"+
 	"В архиве"+
 	"Удалить окончательно"+
-	"Избранное"+
 	"Клонировать элемент"+
 	"Осталось времени"+
 	"Показать код подтверждения"+
@@ -12883,7 +12866,6 @@ var textsRu = i18n.NewTexts(""+
 		17,
 		15,
 		39,
-		18,
 		37,
 		31,
 		50,
@@ -13523,7 +13505,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"在回收站中"+
 	"已归档"+
 	"永久删除"+
-	"切换收藏"+
 	"克隆项目"+
 	"剩余时间"+
 	"显示验证码"+
@@ -14159,7 +14140,6 @@ var textsZhHans = i18n.NewTexts(""+
 		21,
 		15,
 		9,
-		12,
 		12,
 		12,
 		12,
@@ -14800,7 +14780,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"在垃圾桶中"+
 	"已封存"+
 	"永久刪除"+
-	"切換我的最愛"+
 	"複製項目副本"+
 	"剩餘時間"+
 	"顯示驗證碼"+
@@ -15437,7 +15416,6 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		9,
 		12,
-		18,
 		18,
 		12,
 		15,
@@ -19525,13 +19503,6 @@ func DeletePermanently(cx *core.Scope) string { return For(cx).DeletePermanently
 
 // DeletePermanently is the package's DeletePermanently in the language of msgs.
 func (msgs Messages) DeletePermanently() string { return msgs.text(textDeletePermanently) }
-
-// ToggleFavorite says "Toggle favorite"
-// in the language the app shows under cx.
-func ToggleFavorite(cx *core.Scope) string { return For(cx).ToggleFavorite() }
-
-// ToggleFavorite is the package's ToggleFavorite in the language of msgs.
-func (msgs Messages) ToggleFavorite() string { return msgs.text(textToggleFavorite) }
 
 // CloneItem says "Clone item"
 // in the language the app shows under cx.
